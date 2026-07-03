@@ -143,7 +143,8 @@ fun UnosEkran(navController: NavController, dao: RacunDao, prefs: SharedPreferen
                 snimiUplatu()
             },
             modifier = Modifier.fillMaxWidth().height(60.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja)
+            colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
         ) {
             Text("UNESI UPLATU", color = SporednaBoja, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }

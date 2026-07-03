@@ -141,7 +141,8 @@ fun ListaEkran(navController: NavController, dao: RacunDao) {
                         Sesija.osvjeziBazu.value += 1
                         racunZaBrisanje = null
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.Red)
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text("OBRIŠI", color = Color.White, fontWeight = FontWeight.Bold)
                 }

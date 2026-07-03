@@ -11,7 +11,7 @@
 ## Glavne funkcije
 * **Offline:** Aplikacija radi bez interneta.
 * **Kalkulator:** Automatski računa proviziju na osnovu unesenog iznosa.
-* **Pregled:** Pregled svih unešenih uplata kao i mogućnost brisanja u slučaju greške.
+* **Pregled:** Pregled svih unesenih uplata kao i mogućnost brisanja u slučaju greške.
 * **Trenutna stranka:** Aplikacija pokazuje stanje za naplatu trenutne stranke.
 * **Eksport izvještaja:** Na kraju rada, jednim klikom generišite **PDF** i/ili **TXT** izvještaj (Pregled uplata) koji se automatski spašava u organizovane, datirane foldere na uređaju i spreman je za printanje.
 * **Podešavanja:** Aplikacija nudi par opcija za podešavanje i to:

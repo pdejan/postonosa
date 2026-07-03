@@ -76,7 +76,7 @@ fun KrajDanaEkran(navController: NavController, dao: RacunDao, prefs: SharedPref
     val zavrsiSmjenuLogika = {
         // SIGURNOSNA PROVJERA
         if (racuni.isEmpty()) {
-            Toast.makeText(context, "Nema unešenih uplata!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Nema unesenih uplata!", Toast.LENGTH_SHORT).show()
         }
         else if (razlika in -0.005..0.005) {
             // KASA SE SLAŽE
@@ -166,7 +166,7 @@ fun KrajDanaEkran(navController: NavController, dao: RacunDao, prefs: SharedPref
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("Stanje kase: ${String.format("%.2f", ukupnoOcekivano)} KM", fontWeight = FontWeight.Bold)
-                Text("Unešeno (apoeni): ${String.format("%.2f", fizickiNovac)} KM")
+                Text("Uneseno (apoeni): ${String.format("%.2f", fizickiNovac)} KM")
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                 val razlikaTekst = when {
                     razlika in -0.005..0.005 -> "SVE SE SLAŽE! (0.00 KM)"
@@ -210,7 +210,8 @@ fun KrajDanaEkran(navController: NavController, dao: RacunDao, prefs: SharedPref
                 onClick = { zavrsiSmjenuLogika() },
                 enabled = !snimanje,
                 modifier = Modifier.fillMaxWidth().height(60.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja)
+                colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
             ) {
                 if (snimanje) {
                     CircularProgressIndicator(

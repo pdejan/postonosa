@@ -128,7 +128,8 @@ fun LoginEkran(navController: NavController, prefs: SharedPreferences) {
                 }
             },
             modifier = Modifier.fillMaxWidth().height(60.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja)
+            colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
         ) {
             Text(
                 text = "PRIJAVI SE",

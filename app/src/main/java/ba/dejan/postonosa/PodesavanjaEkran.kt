@@ -114,7 +114,8 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                 Button(
                     onClick = { prikaziDialogOdjave = true },
                     colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text("ODJAVI SE", color = Color.White, fontWeight = FontWeight.Bold)
                 }
@@ -139,7 +140,8 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                                 popUpTo(0)
                             }
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.Red)
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                     ) {
                         Text("ODJAVI SE", color = Color.White, fontWeight = FontWeight.Bold)
                     }
@@ -184,7 +186,8 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                         EmailAlati.posaljiZadnjiIzvjestaj(context)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja)
+                    colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text(
                         text = "POŠALJI ZADNJI PREGLED",
@@ -208,7 +211,8 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                 Button(
                     onClick = { prikaziDialogZaNovuUslugu = true },
                     colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Icon(imageVector = Icons.Default.Add, contentDescription = "Dodaj", tint = SporednaBoja)
                     Spacer(modifier = Modifier.width(8.dp))
@@ -401,14 +405,15 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                                 Toast.makeText(context, "Naziv usluge ne može biti prazan.", Toast.LENGTH_SHORT).show()
                             }
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja)
+                        colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                     ) {
                         Text("DODAJ", color = SporednaBoja, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { prikaziDialogZaNovuUslugu = false }) {
-                        Text("Odustani", color = Color.Gray)
+                        Text("ODUSTANI", color = Color.Gray)
                     }
                 }
             )
@@ -524,7 +529,8 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = !ucitavanje
+                    enabled = !ucitavanje,
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text(if (ucitavanje) "PREUZIMANJE..." else "AŽURIRAJ PROVIZIJU", color = SporednaBoja, fontWeight = FontWeight.Bold, overflow = TextOverflow.Ellipsis, maxLines = 1)
                 }

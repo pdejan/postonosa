@@ -128,7 +128,8 @@ fun DashboardEkran(navController: NavController, dao: RacunDao, prefs: SharedPre
                             onClick = {
                                 Sesija.postaviPocetakKorisnika(prefs)
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = SporednaBoja)
+                            colors = ButtonDefaults.buttonColors(containerColor = SporednaBoja),
+                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                         ) {
                             Text("NOVA STRANKA", fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = GlavnaBoja)
                         }
@@ -164,7 +165,8 @@ fun DashboardEkran(navController: NavController, dao: RacunDao, prefs: SharedPre
                 onClick = { navController.navigate("unos") },
                 modifier = Modifier.fillMaxWidth().height(80.dp).padding(bottom = 12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(16.dp),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
             ) {
                 Text("+ NOVA UPLATA", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = SporednaBoja)
             }
@@ -172,7 +174,8 @@ fun DashboardEkran(navController: NavController, dao: RacunDao, prefs: SharedPre
                 onClick = { navController.navigate("kraj") },
                 modifier = Modifier.fillMaxWidth().height(55.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = SporednaBoja),
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(16.dp),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
             ) {
                 Text("KRAJ RADA", fontSize = 16.sp, color = GlavnaBoja)
             }
