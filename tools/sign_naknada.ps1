@@ -15,16 +15,16 @@ $javaHomeCandidates = @(
     "C:\Program Files\Android\Android Studio\jbr"
 ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
 
-$javaHome = $javaHomeCandidates | Select-Object -First 1
+$javaHome = $javaHomeCandidates | Where-Object {
+    (Test-Path -LiteralPath (Join-Path $_ "bin\javac.exe")) -and
+    (Test-Path -LiteralPath (Join-Path $_ "bin\java.exe"))
+} | Select-Object -First 1
 if (-not $javaHome) {
-    throw "Java nije pronađena. Postavite JAVA_HOME ili instalirajte Android Studio JBR."
+    throw "JDK (javac + java) nije pronađen. Provjereno: $($javaHomeCandidates -join ', ')"
 }
 
 $javac = Join-Path $javaHome "bin\javac.exe"
 $java = Join-Path $javaHome "bin\java.exe"
-if (-not (Test-Path -LiteralPath $javac) -or -not (Test-Path -LiteralPath $java)) {
-    throw "Java alati nisu pronađeni u: $javaHome"
-}
 
 if (-not [System.IO.Path]::IsPathRooted($JsonPath)) {
     $JsonPath = Join-Path $repoRoot $JsonPath

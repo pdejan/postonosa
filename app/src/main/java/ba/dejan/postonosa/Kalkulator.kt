@@ -50,7 +50,7 @@ object Kalkulator {
         } catch (e: Exception) {
             // Sigurnosni fallback AKO nekim čudom nema fajla
             when {
-                iznos <= 50.0 -> 1.80
+                iznos <= 50.0 -> 1.90
                 iznos <= 100.0 -> 2.10
                 iznos <= 300.0 -> 2.40
                 iznos <= 500.0 -> 2.70

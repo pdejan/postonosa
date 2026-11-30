@@ -1,6 +1,6 @@
 {
   "naknada": [
-    { "do_iznosa": 50.0, "fiksno": 1.80, "procenat": 0.0 },
+    { "do_iznosa": 50.0, "fiksno": 1.90, "procenat": 0.0 },
     { "do_iznosa": 100.0, "fiksno": 2.10, "procenat": 0.0 },
     { "do_iznosa": 300.0, "fiksno": 2.40, "procenat": 0.0 },
     { "do_iznosa": 500.0, "fiksno": 2.70, "procenat": 0.0 },
@@ -14,7 +14,7 @@
     {
       "id": "krediti",
       "naziv": "Uplate rate kredita",
-      "iznos": 1.8
+      "iznos": 1.9
     },
     {
       "id": "registracijaVozila",
