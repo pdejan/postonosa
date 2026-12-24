@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -46,6 +47,7 @@ fun UnosEkran(navController: NavController, dao: RacunDao, prefs: SharedPreferen
         }
         else -> Kalkulator.izracunaj(context, iznos)
     }
+    val skeniraj = rememberQrSkener(dao, prefs) { iznosTekst = "" }
     val snimiUplatu = {
         if (iznos > 0) {
             val racun = Racun(tipUsluge = izabranaUsluga.naziv, iznos = iznos, provizija = provizija)
@@ -136,17 +138,30 @@ fun UnosEkran(navController: NavController, dao: RacunDao, prefs: SharedPreferen
         Spacer(modifier = Modifier.height(8.dp))
         Text("Provizija: ${String.format("%.2f", provizija)} KM", color = SporednaBoja)
         Spacer(modifier = Modifier.height(24.dp))
-        // DUGME ZA SNIMANJE
-        Button(
-            onClick = {
-                keyboardController?.hide()
-                snimiUplatu()
-            },
+        // DUGME ZA SNIMANJE + QR SKENER
+        Row(
             modifier = Modifier.fillMaxWidth().height(60.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
-            elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("UNESI UPLATU", color = SporednaBoja, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Button(
+                onClick = {
+                    keyboardController?.hide()
+                    snimiUplatu()
+                },
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                shape = RoundedCornerShape(16.dp),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
+            ) {
+                Text("UNESI UPLATU", color = SporednaBoja, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            }
+            QrDugme(
+                onClick = {
+                    keyboardController?.hide()
+                    skeniraj()
+                },
+                modifier = Modifier.width(60.dp).fillMaxHeight()
+            )
         }
     }
 }

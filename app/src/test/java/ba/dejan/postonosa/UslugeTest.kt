@@ -62,11 +62,45 @@ class UslugeTest {
     }
 
     @Test
-    fun sveObrisanoVracaSamoPlatniPromet() {
+    fun sveObrisanoVracaStalneUslugeSaPlatnimPrometomNaPocetku() {
         val prefs = FakeSharedPreferences()
         prefs.edit().putString("lista_usluga", "").apply()
         val usluge = ucitajUsluge(prefs)
-        assertEquals(listOf(TipUsluge("Platni promet")), usluge)
+        assertEquals(listOf(TipUsluge("Platni promet"), TipUsluge("Elektroprivreda"), TipUsluge("Mtel")), usluge)
+    }
+
+    @Test
+    fun azuriranjeVracaObrisaneStalneNaKrajIZadrzavaRedoslijed() {
+        val prefs = FakeSharedPreferences()
+        prefs.edit().putString("lista_usluga", "Voda|false|null;Mtel|false|null;Krediti|false|krediti").apply()
+        assertEquals(
+            listOf(
+                TipUsluge("Voda"),
+                TipUsluge("Mtel"),
+                TipUsluge("Krediti", fiksnaId = "krediti"),
+                TipUsluge("Elektroprivreda")
+            ),
+            ucitajUsluge(prefs)
+        )
+    }
+
+    @Test
+    fun obrisanPlatniPrometSeNeVraca() {
+        val prefs = FakeSharedPreferences()
+        assertFalse(jeStalnaUsluga("Platni promet"))
+        // Obrisano sve što se može obrisati
+        spasiUsluge(prefs, ucitajUsluge(prefs).filter { jeStalnaUsluga(it.naziv) })
+        assertEquals(listOf(TipUsluge("Elektroprivreda"), TipUsluge("Mtel")), ucitajUsluge(prefs))
+    }
+
+    @Test
+    fun stalneUslugeSuBezDuplikataISaStandardnomProvizijom() {
+        val prefs = FakeSharedPreferences()
+        prefs.edit().putString("lista_usluga", "mtel|true|null;ELEKTROPRIVREDA|false|krediti;m:tel|false|null;Platni promet|true|null").apply()
+        assertEquals(
+            listOf(TipUsluge("Mtel"), TipUsluge("Elektroprivreda"), TipUsluge("m:tel"), TipUsluge("Platni promet", bezProvizije = true)),
+            ucitajUsluge(prefs)
+        )
     }
 
     @Test
@@ -75,7 +109,9 @@ class UslugeTest {
         val original = listOf(
             TipUsluge("Elektroprivreda"),
             TipUsluge("RTV taksa", bezProvizije = true),
-            TipUsluge("Uplate rate kredita", fiksnaId = "krediti")
+            TipUsluge("Uplate rate kredita", fiksnaId = "krediti"),
+            TipUsluge("Platni promet"),
+            TipUsluge("Mtel")
         )
         spasiUsluge(prefs, original)
         assertEquals(original, ucitajUsluge(prefs))
@@ -115,7 +151,7 @@ class UslugeTest {
         val prefs = FakeSharedPreferences()
         spasiUsluge(prefs, listOf(TipUsluge("Stru|ja;komunalije"), TipUsluge("Voda")))
         val usluge = ucitajUsluge(prefs)
-        assertEquals(2, usluge.size)
+        assertEquals(4, usluge.size) // 2 + dvije stalne
         assertEquals("Strujakomunalije", usluge[0].naziv)
         assertEquals("Voda", usluge[1].naziv)
     }
@@ -124,7 +160,7 @@ class UslugeTest {
     fun praznNazivSePreskacePriSnimanju() {
         val prefs = FakeSharedPreferences()
         spasiUsluge(prefs, listOf(TipUsluge("   "), TipUsluge("Voda")))
-        assertEquals(listOf(TipUsluge("Voda")), ucitajUsluge(prefs))
+        assertEquals("Voda|false|null", prefs.getString("lista_usluga", null))
     }
 
     @Test

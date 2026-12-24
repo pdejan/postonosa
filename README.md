@@ -11,6 +11,7 @@
 ## Glavne funkcije
 * **Offline:** Aplikacija radi bez interneta.
 * **Kalkulator:** Automatski računa proviziju na osnovu unesenog iznosa.
+* **QR skener:** Skeniranjem QR koda sa računa Elektroprivrede ili Mtela uplata se odmah unosi. Kamera se koristi samo za skeniranje, slike se ne čuvaju, a ime i adresa iz koda se ne snimaju.
 * **Pregled:** Pregled svih unesenih uplata kao i mogućnost brisanja u slučaju greške.
 * **Trenutna stranka:** Aplikacija pokazuje stanje za naplatu trenutne stranke.
 * **Eksport izvještaja:** Na kraju rada, jednim klikom generišite **PDF** i/ili **TXT** izvještaj (Pregled uplata) koji se automatski spašava u organizovane, datirane foldere na uređaju i spreman je za printanje.
@@ -47,6 +48,7 @@
 ## Main Features
 * **Offline:** The app works without an internet connection.
 * **Calculator:** Automatically calculates the commission based on the entered amount.
+* **QR scanner:** Scanning the QR code on an Elektroprivreda or Mtel bill enters the payment immediately. The camera is used only for scanning, images are not stored, and the name and address in the code are not saved.
 * **Overview:** A review of all entered payments, as well as the ability to delete entries in case of an error.
 * **Current Customer:** The app displays the current total collection amount for the customer you are currently serving.
 * **Report Export:** At the end of the day, generate a PDF and/or TXT report (Payment Overview) with a single click. The files are automatically saved into organized, dated folders on the device and are ready for printing.

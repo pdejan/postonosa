@@ -40,6 +40,7 @@ fun DashboardEkran(navController: NavController, dao: RacunDao, prefs: SharedPre
         listaTrenutni = dao.dohvatiRacuneKorisnika(pocetak)
     }
     val scrollState = rememberScrollState()
+    val skeniraj = rememberQrSkener(dao, prefs)
     Column(
         modifier = Modifier.fillMaxSize().background(Pozadina).systemBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -161,14 +162,21 @@ fun DashboardEkran(navController: NavController, dao: RacunDao, prefs: SharedPre
                 .padding(bottom = 16.dp)
                 .padding(top = 16.dp)
         ) {
-            Button(
-                onClick = { navController.navigate("unos") },
+            Row(
                 modifier = Modifier.fillMaxWidth().height(80.dp).padding(bottom = 12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
-                shape = RoundedCornerShape(16.dp),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text("+ NOVA UPLATA", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = SporednaBoja)
+                Button(
+                    onClick = { navController.navigate("unos") },
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                    shape = RoundedCornerShape(16.dp),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
+                ) {
+                    Text("+ NOVA UPLATA", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = SporednaBoja, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                // QR SKENER
+                QrDugme(onClick = skeniraj, modifier = Modifier.width(68.dp).fillMaxHeight())
             }
             Button(
                 onClick = { navController.navigate("kraj") },

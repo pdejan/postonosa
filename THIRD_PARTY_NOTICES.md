@@ -8,6 +8,10 @@ These icon assets are not relicensed under the project's MIT License. They remai
 
 Attribution: Email icons created by [Freepik - Flaticon](https://www.flaticon.com/free-icons/email).
 
+## ZXing
+
+QR scanning uses [ZXing](https://github.com/zxing/zxing) and [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded), licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 ## Project Source Code
 
 Unless otherwise noted, the application source code is licensed under the MIT License. See [LICENSE](LICENSE).

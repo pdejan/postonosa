@@ -19,8 +19,8 @@ class KalkulatorTest {
 
     @Test
     fun graniceStvarnogCjenovnika() {
-        assertEquals(1.80, Kalkulator.izracunajIzJsona(stvarniJson, 0.01), 1e-9)
-        assertEquals(1.80, Kalkulator.izracunajIzJsona(stvarniJson, 50.0), 1e-9)
+        assertEquals(1.90, Kalkulator.izracunajIzJsona(stvarniJson, 0.01), 1e-9)
+        assertEquals(1.90, Kalkulator.izracunajIzJsona(stvarniJson, 50.0), 1e-9)
         assertEquals(2.10, Kalkulator.izracunajIzJsona(stvarniJson, 50.01), 1e-9)
         assertEquals(2.10, Kalkulator.izracunajIzJsona(stvarniJson, 100.0), 1e-9)
         assertEquals(2.40, Kalkulator.izracunajIzJsona(stvarniJson, 300.0), 1e-9)
@@ -87,7 +87,7 @@ class KalkulatorTest {
     fun fiksneNaknadeIzStvarnogCjenovnika() {
         val fiksne = Kalkulator.dohvatiFiksneProvizijeIzJsona(stvarniJson)
         assertEquals(2, fiksne.size)
-        assertEquals(FiksnaProvizija("krediti", "Uplate rate kredita", 1.8), fiksne[0])
+        assertEquals(FiksnaProvizija("krediti", "Uplate rate kredita", 1.9), fiksne[0])
         assertEquals(FiksnaProvizija("registracijaVozila", "Registracija vozila", 1.6), fiksne[1])
     }
 

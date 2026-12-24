@@ -1,5 +1,6 @@
 package ba.dejan.postonosa
 
+import android.content.SharedPreferences
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,7 +23,7 @@ import ba.dejan.postonosa.ui.theme.Pozadina
 import ba.dejan.postonosa.ui.theme.SporednaBoja
 
 @Composable
-fun ListaEkran(navController: NavController, dao: RacunDao) {
+fun ListaEkran(navController: NavController, dao: RacunDao, prefs: SharedPreferences) {
     // ucitaj sve iz baze
     var racuni by remember { mutableStateOf(dao.dohvatiSve()) }
     var racunZaBrisanje by remember { mutableStateOf<Racun?>(null) }
@@ -137,6 +138,7 @@ fun ListaEkran(navController: NavController, dao: RacunDao) {
                 Button(
                     onClick = {
                         dao.obrisiPojedinacni(racun)
+                        SkeniraniRacuni.zaboravi(prefs, racun.id.toLong())
                         racuni = dao.dohvatiSve()
                         Sesija.osvjeziBazu.value += 1
                         racunZaBrisanje = null

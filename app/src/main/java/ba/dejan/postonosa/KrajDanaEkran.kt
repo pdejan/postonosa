@@ -117,6 +117,7 @@ fun KrajDanaEkran(navController: NavController, dao: RacunDao, prefs: SharedPref
                     }
                     Toast.makeText(context, poruka, Toast.LENGTH_SHORT).show()
                     dao.obrisiSve()
+                    SkeniraniRacuni.obrisi(prefs)
                     Sesija.postaviPocetakKorisnika(prefs)
                     navController.popBackStack()
                 } else {

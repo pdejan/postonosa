@@ -23,7 +23,7 @@ data class Racun(
 @Dao
 interface RacunDao {
     @Insert
-    fun dodajRacun(racun: Racun)
+    fun dodajRacun(racun: Racun): Long
     @Query("SELECT * FROM racuni_table WHERE vrijeme >= :vrijemePocetka ORDER BY vrijeme DESC")
     fun dohvatiRacuneKorisnika(vrijemePocetka: Long): List<Racun>
     @Query("SELECT SUM(iznos + provizija) FROM racuni_table WHERE vrijeme >= :vrijemePocetka")

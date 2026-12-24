@@ -282,17 +282,20 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                                     Spacer(modifier = Modifier.size(28.dp))
                                 }
                                 Spacer(modifier = Modifier.width(16.dp))
-                                // Obrisi
-                                Icon(
-                                    imageVector = Icons.Default.Delete,
-                                    contentDescription = "Obriši",
-                                    tint = Color.Red.copy(alpha = 0.8f),
-                                    modifier = Modifier.size(24.dp).clickable {
-                                        val novaLista = uslugeList.filter { it.naziv != usluga.naziv }
-                                        uslugeList = novaLista
-                                        spasiUsluge(prefs, novaLista)
-                                    }
-                                )
+                                if (jeStalnaUsluga(usluga.naziv)) {
+                                    Spacer(modifier = Modifier.size(24.dp))
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = "Obriši",
+                                        tint = Color.Red.copy(alpha = 0.8f),
+                                        modifier = Modifier.size(24.dp).clickable {
+                                            val novaLista = uslugeList.filter { it.naziv != usluga.naziv }
+                                            uslugeList = novaLista
+                                            spasiUsluge(prefs, novaLista)
+                                        }
+                                    )
+                                }
                             }
                         }
                     }
@@ -559,6 +562,23 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
 }
 // Čuvanje liste usluga
 data class TipUsluge(val naziv: String, val bezProvizije: Boolean = false, val fiksnaId: String? = null)
+
+const val USLUGA_ELEKTRO = "Elektroprivreda"
+const val USLUGA_MTEL = "Mtel"
+const val USLUGA_PLATNI_PROMET = "Platni promet"
+private val STALNE_USLUGE = listOf(USLUGA_ELEKTRO, USLUGA_MTEL)
+
+fun jeStalnaUsluga(naziv: String): Boolean = STALNE_USLUGE.any { it.equals(naziv, ignoreCase = true) }
+
+// Stalne usluge uvijek postoje sa standardnom provizijom. Redoslijed korisnika ostaje, a one koje fale idu na kraj.
+fun osigurajStalneUsluge(usluge: List<TipUsluge>): List<TipUsluge> {
+    val postojece = usluge.map { usluga ->
+        val stalna = STALNE_USLUGE.find { it.equals(usluga.naziv, ignoreCase = true) }
+        if (stalna != null) TipUsluge(stalna) else usluga
+    }
+    return (postojece + STALNE_USLUGE.map { TipUsluge(it) }).distinct()
+}
+
 fun pripremiNazivUslugeZaUnos(unos: String): String {
     return unos
         .replace(Regex("[;|\\r\\n]"), "")
@@ -576,23 +596,23 @@ fun normalizujNazivUsluge(unos: String): String {
 
 fun ucitajUsluge(prefs: SharedPreferences): List<TipUsluge> {
     val spaseno = prefs.getString("lista_usluga", "PRVI_PUT")
-    return when {
+    val ucitane = when {
         spaseno == "PRVI_PUT" -> {
             // Aplikacija se prvi put pokreće
             listOf(
-                TipUsluge("Elektroprivreda"),
-                TipUsluge("Mtel"),
+                TipUsluge(USLUGA_ELEKTRO),
+                TipUsluge(USLUGA_MTEL),
                 TipUsluge("Supernova"),
                 TipUsluge("Telemach"),
                 TipUsluge("Voda"),
                 TipUsluge("Smeće"),
                 TipUsluge("RTV taksa", true),
-                TipUsluge("Platni promet"),
+                TipUsluge(USLUGA_PLATNI_PROMET),
             )
         }
         spaseno.isNullOrEmpty() -> {
-            // Sve usluge obrisane
-            listOf(TipUsluge("Platni promet"))
+            // Sve usluge obrisane u staroj verziji, koja je tada prikazivala Platni promet
+            listOf(TipUsluge(USLUGA_PLATNI_PROMET))
         }
         else -> {
             spaseno.split(";").map {
@@ -609,6 +629,7 @@ fun ucitajUsluge(prefs: SharedPreferences): List<TipUsluge> {
             }
         }
     }
+    return osigurajStalneUsluge(ucitane)
 }
 fun spasiUsluge(prefs: SharedPreferences, usluge: List<TipUsluge>) {
     val stringZaSnimanje = usluge.mapNotNull {

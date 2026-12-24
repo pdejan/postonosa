@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
                             UnosEkran(navController, dao, prefs)
                         }
                         composable("lista") {
-                            ListaEkran(navController, dao)
+                            ListaEkran(navController, dao, prefs)
                         }
                         composable("kraj") {
                             KrajDanaEkran(navController, dao, prefs)
