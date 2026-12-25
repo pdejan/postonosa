@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -115,6 +116,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                     onClick = { prikaziDialogOdjave = true },
                     colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
                     modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text("ODJAVI SE", color = Color.White, fontWeight = FontWeight.Bold)
@@ -141,6 +143,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
+                        shape = RoundedCornerShape(16.dp),
                         elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                     ) {
                         Text("ODJAVI SE", color = Color.White, fontWeight = FontWeight.Bold)
@@ -172,6 +175,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                     label = { Text("Email adresa pošte", color = Color.Gray) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    shape = RoundedCornerShape(16.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = GlavnaBoja,
                         focusedLabelColor = GlavnaBoja,
@@ -187,6 +191,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                     },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                    shape = RoundedCornerShape(16.dp),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text(
@@ -212,6 +217,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                     onClick = { prikaziDialogZaNovuUslugu = true },
                     colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
                     modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Icon(imageVector = Icons.Default.Add, contentDescription = "Dodaj", tint = SporednaBoja)
@@ -325,6 +331,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                             label = { Text("Naziv usluge", color = Color.Gray) },
                             textStyle = androidx.compose.ui.text.TextStyle(fontSize = 20.sp),
                             singleLine = true,
+                            shape = RoundedCornerShape(16.dp),
                             colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = GlavnaBoja, focusedLabelColor = SporednaBoja)
                         )
                         Spacer(modifier = Modifier.height(16.dp))
@@ -409,6 +416,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                        shape = RoundedCornerShape(16.dp),
                         elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                     ) {
                         Text("DODAJ", color = SporednaBoja, fontWeight = FontWeight.Bold)
@@ -533,6 +541,7 @@ fun PodesavanjaEkran(navController: NavController, prefs: SharedPreferences, dao
                     colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !ucitavanje,
+                    shape = RoundedCornerShape(16.dp),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text(if (ucitavanje) "PREUZIMANJE..." else "AŽURIRAJ PROVIZIJU", color = SporednaBoja, fontWeight = FontWeight.Bold, overflow = TextOverflow.Ellipsis, maxLines = 1)

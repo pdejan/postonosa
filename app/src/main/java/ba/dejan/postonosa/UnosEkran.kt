@@ -78,6 +78,7 @@ fun UnosEkran(navController: NavController, dao: RacunDao, prefs: SharedPreferen
                 label = { Text("Vrsta uplate") },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 textStyle = androidx.compose.ui.text.TextStyle(fontSize = 20.sp),
+                shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = GlavnaBoja,
                     focusedLabelColor = SporednaBoja,
@@ -115,6 +116,7 @@ fun UnosEkran(navController: NavController, dao: RacunDao, prefs: SharedPreferen
             onValueChange = { if (it.matches(Regex("\\d{0,6}(\\.\\d{0,2})?"))) iznosTekst = it },
             label = { Text("Iznos računa (KM)", color = Color.Gray) },
             textStyle = androidx.compose.ui.text.TextStyle(fontSize = 20.sp),
+            shape = RoundedCornerShape(16.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = GlavnaBoja,
                 focusedLabelColor = SporednaBoja,

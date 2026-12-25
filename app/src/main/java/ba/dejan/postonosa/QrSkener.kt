@@ -2,8 +2,15 @@ package ba.dejan.postonosa
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,6 +20,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -20,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import ba.dejan.postonosa.ui.theme.GlavnaBoja
 import ba.dejan.postonosa.ui.theme.SporednaBoja
 import com.google.zxing.client.android.Intents
@@ -37,9 +46,34 @@ class QrSkenerActivity : CaptureActivity() {
             view.setPadding(trake.left, trake.top, trake.right, trake.bottom)
             insets
         }
+        dodajDugmeZatvori()
+    }
+    private fun dodajDugmeZatvori() {
+        fun px(dp: Int) = (dp * resources.displayMetrics.density).toInt()
+        val visina = px(60)
+        val razmak = px(16)
+        val pozadina = GradientDrawable().apply {
+            setColor(GlavnaBoja.toArgb())
+            cornerRadius = px(16).toFloat()
+        }
+        val dugme = android.widget.Button(this).apply {
+            text = "ZATVORI"
+            textSize = 20f
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(SporednaBoja.toArgb())
+            background = RippleDrawable(ColorStateList.valueOf(0x33000000), pozadina, null)
+            setOnClickListener { finish() }
+        }
+        addContentView(
+            dugme,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, visina, Gravity.BOTTOM).apply {
+                setMargins(razmak, razmak, razmak, razmak)
+            }
+        )
+        findViewById<View>(com.google.zxing.client.android.R.id.zxing_status_view)
+            .updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = visina + 2 * razmak }
     }
 }
-
 // Dugme skenera koje stoji desno od glavnog dugmeta
 @Composable
 fun QrDugme(onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -59,7 +93,6 @@ fun QrDugme(onClick: () -> Unit, modifier: Modifier = Modifier) {
         )
     }
 }
-
 // Vraća akciju koja otvara kameru. Prepoznat račun se odmah snima, bez potvrde.
 @Composable
 fun rememberQrSkener(dao: RacunDao, prefs: SharedPreferences, nakonUnosa: () -> Unit = {}): () -> Unit {
@@ -101,6 +134,7 @@ fun rememberQrSkener(dao: RacunDao, prefs: SharedPreferences, nakonUnosa: () -> 
                 Button(
                     onClick = { dupliRacun = null },
                     colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                    shape = RoundedCornerShape(16.dp),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
                     Text("ODUSTANI", color = SporednaBoja, fontWeight = FontWeight.Bold)
@@ -121,7 +155,7 @@ fun rememberQrSkener(dao: RacunDao, prefs: SharedPreferences, nakonUnosa: () -> 
             ScanOptions()
                 .setCaptureActivity(QrSkenerActivity::class.java)
                 .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                .setPrompt("Blic: tipke za jačinu zvuka.")
+                .setPrompt("Upravljaj blicom pomoću tipki za jačinu zvuka.")
                 .setBeepEnabled(false)
                 .setOrientationLocked(true)
                 .addExtra(Intents.Scan.SHOW_MISSING_CAMERA_PERMISSION_DIALOG, false)

@@ -23,6 +23,7 @@ import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.ui.focus.FocusRequester
@@ -212,6 +213,7 @@ fun KrajDanaEkran(navController: NavController, dao: RacunDao, prefs: SharedPref
                 enabled = !snimanje,
                 modifier = Modifier.fillMaxWidth().height(60.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = GlavnaBoja),
+                shape = RoundedCornerShape(16.dp),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
             ) {
                 if (snimanje) {
@@ -281,6 +283,7 @@ fun ApoenRed(
                 cursorColor = SporednaBoja
             ),
             modifier = Modifier.width(100.dp).focusRequester(focusRequester),
+            shape = RoundedCornerShape(16.dp),
             singleLine = true
         )
         Spacer(modifier = Modifier.width(16.dp))

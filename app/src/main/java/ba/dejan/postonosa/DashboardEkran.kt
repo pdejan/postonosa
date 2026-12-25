@@ -130,6 +130,7 @@ fun DashboardEkran(navController: NavController, dao: RacunDao, prefs: SharedPre
                                 Sesija.postaviPocetakKorisnika(prefs)
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = SporednaBoja),
+                            shape = RoundedCornerShape(16.dp),
                             elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                         ) {
                             Text("NOVA STRANKA", fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = GlavnaBoja)
