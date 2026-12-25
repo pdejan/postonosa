@@ -58,6 +58,7 @@ fun LoginEkran(navController: NavController, prefs: SharedPreferences) {
             },
             label = { Text("Ime i prezime", color = Color.Gray) },
             singleLine = true,
+            shape = RoundedCornerShape(16.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = GlavnaBoja,
                 focusedLabelColor = GlavnaBoja,
@@ -78,6 +79,7 @@ fun LoginEkran(navController: NavController, prefs: SharedPreferences) {
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(0.6f),
+                shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = GlavnaBoja, cursorColor = SporednaBoja)
             )
 
@@ -89,6 +91,7 @@ fun LoginEkran(navController: NavController, prefs: SharedPreferences) {
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(0.4f),
+                shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = GlavnaBoja, cursorColor = SporednaBoja)
             )
         }
@@ -100,6 +103,7 @@ fun LoginEkran(navController: NavController, prefs: SharedPreferences) {
             },
             label = { Text("Pošta (npr. 74101 Doboj)", color = Color.Gray) },
             singleLine = true,
+            shape = RoundedCornerShape(16.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = GlavnaBoja,
                 focusedLabelColor = GlavnaBoja,

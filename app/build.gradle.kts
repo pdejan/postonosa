@@ -14,7 +14,7 @@ android {
         applicationId = "ba.dejan.postonosa"
         minSdk = 29
         targetSdk = 36
-        versionCode = 21
+        versionCode = 22
         versionName = "1.7.1"
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
